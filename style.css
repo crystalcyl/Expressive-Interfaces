@@ -1,0 +1,1171 @@
+
+:root {
+  --paper: #f6f0e7;
+  --ink: #24211f;
+  --muted: #82796f;
+  --pink: #ff7eb6;
+  --red: #fa594d;
+  --yellow: #ffd75e;
+  --blue: #8fc9ff;
+  --green: #b8e6a1;
+  --purple: #c8adff;
+  --line: #ded5c9;
+  --scene-pad: clamp(24px, 7vw, 100px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+}
+
+/* GRAIN TEXTURE */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: .12;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+
+.topbar {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+
+  padding: 0 var(--scene-pad);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(36,33,31,.1);
+  background: rgba(246,240,231,.92);
+  backdrop-filter: blur(12px);
+}
+
+.wordmark {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -2px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.wordmark span {
+  color: var(--red);
+  margin-left: 3px;
+}
+
+.topbar-note,
+.eyebrow,
+.intro-bottom,
+.nav-label,
+.canvas-label,
+.drag-tip,
+.tool-heading,
+.api-credit,
+.ending-footer {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.topbar-note {
+  color: var(--muted);
+}
+
+.sound-toggle,
+.text-button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.sound-toggle {
+  padding: 10px 0 10px 12px;
+}
+
+.sound-toggle:hover,
+.text-button:hover {
+  color: var(--red);
+}
+
+/* SCENES */
+
+#experience {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+
+  padding: 112px var(--scene-pad) 110px;
+
+  overflow: hidden;
+  animation: sceneIn .55s ease both;
+}
+
+/* Hidden scenes must not take up space. */
+#experience > .scene[hidden] {
+  display: none !important;
+}
+
+#experience > .scene-intro.active,
+#experience > .scene-mirror.active,
+#experience > .scene-ending.active {
+  display: flex;
+}
+
+#experience > .scene-fragments.active,
+#experience > .scene-canvas.active {
+  display: grid;
+}
+
+/* GENERAL TYPOGRAPHY */
+
+.eyebrow {
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: .91;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(4.5rem, 10vw, 9.5rem);
+}
+
+h2 {
+  font-size: clamp(3.2rem, 6.2vw, 6.4rem);
+}
+
+h1 em,
+h2 em {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+.period,
+.scene-ending h2 span {
+  color: var(--red);
+}
+
+/* BUTTONS */
+
+.start-button,
+.next-button {
+  border: 0;
+  background: var(--ink);
+  color: white;
+  padding: 16px 22px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+
+.start-button span,
+.next-button span {
+  margin-left: 18px;
+  font-size: 17px;
+}
+
+.start-button:hover,
+.next-button:hover:not(:disabled) {
+  background: var(--red);
+  transform: translateY(-3px);
+}
+
+.next-button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* SCENE 1 — INTRO */
+
+.scene-intro {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.intro-copy {
+  line-height: 1.7;
+  color: #625b54;
+  margin: 28px 0;
+  font-size: 15px;
+}
+
+.intro-sticker {
+  position: absolute;
+  right: 15%;
+  top: 22%;
+
+  background: var(--yellow);
+  padding: 20px 17px;
+
+  font: 10px/1.5 "DM Mono", monospace;
+  text-align: center;
+
+  transform: rotate(8deg);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.intro-orbit {
+  position: absolute;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  padding: 12px 18px;
+  font: italic 13px "Playfair Display", serif;
+}
+
+.orbit-one {
+  right: 13%;
+  top: 48%;
+  transform: rotate(-12deg);
+}
+
+.orbit-two {
+  right: 26%;
+  top: 64%;
+  transform: rotate(8deg);
+  background: var(--pink);
+}
+
+.orbit-three {
+  right: 7%;
+  top: 72%;
+  transform: rotate(5deg);
+  background: var(--blue);
+}
+
+.intro-doodle {
+  position: absolute;
+  right: 35%;
+  top: 17%;
+  color: var(--red);
+  font-size: 65px;
+  animation: spin 18s linear infinite;
+}
+
+.intro-bottom {
+  position: absolute;
+  bottom: 92px;
+  left: var(--scene-pad);
+  right: var(--scene-pad);
+
+  display: flex;
+  justify-content: space-between;
+
+  color: var(--muted);
+}
+
+/* SCENE 2 — FRAGMENTS */
+
+.scene-heading {
+  grid-column: 1;
+  align-self: center;
+  z-index: 2;
+}
+
+.scene-instruction {
+  color: #625b54;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.scene-fragments {
+  grid-template-columns: minmax(260px, .8fr) 1.2fr;
+  align-items: center;
+  gap: 5vw;
+}
+
+.fragment-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  gap: 20px;
+  max-width: 660px;
+}
+
+.fragment {
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  cursor: pointer;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .07em;
+
+  box-shadow: 4px 5px 0 var(--ink);
+
+  transition:
+    transform .2s,
+    box-shadow .2s,
+    outline .2s;
+}
+
+.fragment:hover {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+.fragment.selected {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  transform: rotate(-3deg) scale(1.04);
+  box-shadow: 7px 8px 0 var(--ink);
+}
+
+.fragment-symbol {
+  font-size: clamp(28px, 4vw, 48px);
+}
+
+.f1 {
+  background: var(--blue);
+  transform: rotate(-4deg);
+}
+
+.f2 {
+  background: var(--yellow);
+  transform: rotate(3deg);
+}
+
+.f3 {
+  background: var(--pink);
+  transform: rotate(2deg);
+}
+
+.f4 {
+  background: var(--purple);
+  transform: rotate(-2deg);
+}
+
+.f5 {
+  background: var(--green);
+  transform: rotate(4deg);
+}
+
+.f6 {
+  background: #ffad8a;
+  transform: rotate(-3deg);
+}
+
+.selection-counter {
+  grid-column: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 18px;
+
+  font: 9px "DM Mono", monospace;
+  color: var(--muted);
+}
+
+.selection-counter strong {
+  font: 700 24px "DM Sans", sans-serif;
+  color: var(--ink);
+}
+
+.counter-line {
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+
+.scene-fragments > .next-button {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 18px;
+}
+
+/* SCENE 3 — COLLAGE */
+
+.scene-canvas {
+  grid-template-columns: minmax(260px, .8fr) 1.2fr;
+  align-items: center;
+  gap: 4vw;
+}
+
+.canvas-copy {
+  max-width: 440px;
+  z-index: 2;
+}
+
+.canvas-copy > p:not(.eyebrow) {
+  color: #625b54;
+  line-height: 1.65;
+  font-size: 14px;
+  max-width: 390px;
+}
+
+.canvas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* API CONTROLS */
+
+.api-tools {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  margin: 18px 0;
+}
+
+.tool-heading {
+  color: var(--muted);
+  margin-bottom: 9px;
+  font-size: 9px;
+}
+
+.api-tools .text-button {
+  display: inline-block;
+  padding: 8px 10px 8px 0;
+}
+
+.api-status {
+  font: 10px "DM Mono", monospace;
+  color: var(--muted);
+  margin: 5px 0 10px;
+}
+
+.palette-swatches {
+  display: flex;
+  gap: 7px;
+  min-height: 26px;
+}
+
+.swatch {
+  width: 27px;
+  height: 27px;
+  border: 1px solid rgba(36,33,31,.25);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* COLLAGE BOARD */
+
+.collage-canvas {
+  position: relative;
+  width: 100%;
+  height: min(62vh, 540px);
+  min-height: 360px;
+
+  border: 1px dashed #a89d90;
+  background: rgba(255,255,255,.25);
+  overflow: hidden;
+}
+
+.canvas-label {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  color: var(--muted);
+  font-size: 9px;
+  z-index: 1;
+}
+
+.canvas-center-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) rotate(-12deg);
+
+  border: 1px solid #c9bfb3;
+  color: #c9bfb3;
+  padding: 13px 18px;
+  text-align: center;
+
+  font: 10px/1.5 "DM Mono", monospace;
+  pointer-events: none;
+}
+
+.drag-tip {
+  position: absolute;
+  right: var(--scene-pad);
+  bottom: 82px;
+  color: var(--muted);
+}
+
+/* DRAGGABLE PIECES */
+
+.drag-piece {
+  position: absolute;
+  width: clamp(100px, 13vw, 145px);
+  min-height: 100px;
+  padding: 13px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+  text-align: center;
+  font: 9px "DM Mono", monospace;
+
+  border: 1px solid rgba(36,33,31,.75);
+  box-shadow: 4px 5px 0 rgba(36,33,31,.8);
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.drag-piece:active {
+  cursor: grabbing;
+}
+
+.piece-symbol {
+  font-size: 30px;
+}
+
+/* RANDOM PHOTO PIECES */
+
+.photo-piece {
+  width: 145px;
+  padding: 7px;
+  background: #fff;
+}
+
+.photo-piece img {
+  width: 100%;
+  height: 105px;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.photo-piece span {
+  font: 8px "DM Mono", monospace;
+  margin-top: 4px;
+}
+
+/* SCENE 4 — REFLECTION */
+
+.scene-mirror {
+  align-items: center;
+  justify-content: space-between;
+  gap: 6vw;
+}
+
+.mirror-left {
+  width: min(48%, 570px);
+}
+
+.mirror-intro {
+  max-width: 400px;
+  line-height: 1.7;
+  color: #625b54;
+  font-size: 14px;
+}
+
+.mirror-quote {
+  font: italic 22px/1.4 "Playfair Display", serif;
+  margin: 22px 0;
+  max-width: 440px;
+}
+
+/* QUOTES API */
+
+.api-quote-box {
+  max-width: 440px;
+  padding: 17px 19px;
+
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.35);
+
+  margin: 18px 0 22px;
+}
+
+.api-quote-box .eyebrow {
+  font-size: 9px;
+  margin-bottom: 12px;
+}
+
+#apiQuote {
+  font: italic 18px/1.4 "Playfair Display", serif;
+  margin: 0 0 8px;
+}
+
+#apiAuthor {
+  display: block;
+  font: 10px "DM Mono", monospace;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.api-credit {
+  color: var(--muted);
+  font-size: 8px;
+  margin: 8px 0 0;
+}
+
+/* REFLECTION COLLAGE */
+
+.mirror-display {
+  position: relative;
+  width: min(43vw, 520px);
+  height: min(58vh, 510px);
+  min-height: 340px;
+
+  border-radius: 48% 48% 45% 45%;
+  background: #eee3d8;
+  overflow: hidden;
+}
+
+.mirror-halo {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(36,33,31,.15);
+  border-radius: 50%;
+}
+
+.mirror-pieces {
+  position: absolute;
+  inset: 10%;
+}
+
+.mirror-piece {
+  position: absolute;
+  width: 105px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+
+  border: 1px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+
+  text-align: center;
+  font: 8px "DM Mono", monospace;
+
+  animation: bob 4s ease-in-out infinite;
+}
+
+.mirror-piece span {
+  font-size: 26px;
+}
+
+.mirror-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 9px "DM Mono", monospace;
+}
+
+/* SCENE 5 — ENDING */
+
+.scene-ending {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.scene-ending h2 {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+}
+
+.ending-copy {
+  color: #625b54;
+  line-height: 1.9;
+  margin: 28px 0;
+  font-size: 14px;
+}
+
+.final-mantra {
+  font: italic 19px "Playfair Display", serif;
+  margin: 10px 0 25px;
+}
+
+.ending-actions {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ending-footer {
+  position: absolute;
+  bottom: 92px;
+  color: var(--muted);
+}
+
+.ending-spark {
+  position: absolute;
+  color: var(--red);
+  animation: bob 4s ease-in-out infinite;
+}
+
+.spark-a {
+  left: 16%;
+  top: 24%;
+  font-size: 45px;
+}
+
+.spark-b {
+  right: 18%;
+  top: 30%;
+  color: #b68ee8;
+  font-size: 35px;
+}
+
+.spark-c {
+  right: 22%;
+  bottom: 22%;
+  color: #d7a72d;
+  font-size: 40px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.scene-nav {
+  position: fixed;
+  z-index: 30;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 9px 13px;
+
+  background: rgba(246,240,231,.94);
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.nav-label {
+  color: var(--muted);
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.nav-dot {
+  width: 34px;
+  height: 30px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 30px;
+  font: 9px "DM Mono", monospace;
+  cursor: pointer;
+}
+
+.nav-dot.active {
+  background: var(--ink);
+  color: white;
+}
+
+/* TOAST MESSAGE */
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 75px;
+  transform: translate(-50%, 15px);
+  opacity: 0;
+  pointer-events: none;
+
+  background: var(--ink);
+  color: white;
+  padding: 12px 18px;
+
+  font: 10px "DM Mono", monospace;
+  transition: .25s;
+
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ANIMATIONS */
+
+@keyframes sceneIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TABLET LAYOUT */
+
+@media (max-width: 850px) {
+
+  .scene-fragments,
+  .scene-canvas {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .scene-heading {
+    align-self: auto;
+  }
+
+  .fragment-board {
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .selection-counter,
+  .scene-fragments > .next-button {
+    grid-column: 1;
+  }
+
+  .scene-canvas {
+    padding-bottom: 125px;
+  }
+
+  .collage-canvas {
+    height: 420px;
+  }
+
+  .drag-tip {
+    bottom: 82px;
+  }
+
+  .scene-mirror {
+    align-items: stretch;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .mirror-left {
+    width: 100%;
+  }
+
+  .mirror-display {
+    width: min(100%, 500px);
+    height: 380px;
+    margin: 0 auto;
+  }
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+
+  :root {
+    --scene-pad: 22px;
+  }
+
+  .topbar {
+    height: 64px;
+  }
+
+  .topbar-note {
+    display: none;
+  }
+
+  .scene {
+    padding-top: 92px;
+    padding-bottom: 125px;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .scene-intro {
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 17vw, 6rem);
+  }
+
+  h2 {
+    font-size: clamp(3rem, 13vw, 4.4rem);
+  }
+
+  .intro-sticker {
+    right: 7%;
+    top: 15%;
+    transform: scale(.8) rotate(8deg);
+  }
+
+  .intro-orbit {
+    font-size: 10px;
+    padding: 9px 12px;
+  }
+
+  .orbit-one {
+    right: 8%;
+    top: 59%;
+  }
+
+  .orbit-two {
+    right: 29%;
+    top: 70%;
+  }
+
+  .orbit-three {
+    right: 5%;
+    top: 79%;
+  }
+
+  .intro-doodle {
+    right: 12%;
+    top: 30%;
+    font-size: 42px;
+  }
+
+  .intro-bottom {
+    bottom: 88px;
+    font-size: 8px;
+  }
+
+  .fragment-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .fragment {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .fragment-symbol {
+    font-size: 34px;
+  }
+
+  .scene-fragments {
+    padding-bottom: 145px;
+  }
+
+  .selection-counter {
+    flex-wrap: wrap;
+  }
+
+  .scene-canvas {
+    padding-bottom: 145px;
+  }
+
+  .canvas-copy h2 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .collage-canvas {
+    min-height: 350px;
+    height: 48vh;
+  }
+
+  .drag-piece {
+    width: 105px;
+    min-height: 82px;
+    font-size: 8px;
+  }
+
+  .photo-piece {
+    width: 115px;
+  }
+
+  .photo-piece img {
+    height: 82px;
+  }
+
+  .drag-tip {
+    bottom: 90px;
+    left: var(--scene-pad);
+    right: auto;
+  }
+
+  .mirror-display {
+    min-height: 320px;
+    height: 48vh;
+  }
+
+  .mirror-piece {
+    width: 82px;
+    min-height: 75px;
+    font-size: 7px;
+  }
+
+  .mirror-piece span {
+    font-size: 22px;
+  }
+
+  .ending-footer {
+    bottom: 90px;
+    font-size: 8px;
+  }
+
+  .scene-nav {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    gap: 8px;
+    padding: 7px 9px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .nav-dot {
+    width: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .fragment-board {
+    gap: 11px;
+  }
+
+  .fragment {
+    font-size: 8px;
+  }
+
+  .scene-nav {
+    bottom: 10px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Make the API buttons larger and more visible */
+#addPhotoButton,
+#paletteButton {
+  min-height: 58px;
+  padding: 16px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 2px solid #24211f;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #24211f;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Add a distinct colour to each button */
+#addPhotoButton {
+  background-color: #ff7eb6;
+  color: #24211f;
+}
+
+#paletteButton {
+  background-color: #ffd75e;
+  color: #24211f;
+}
+
+/* Hover effect */
+#addPhotoButton:hover,
+#paletteButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 4px 7px 0 #24211f;
+}
+
+/* Press effect */
+#addPhotoButton:active,
+#paletteButton:active {
+  transform: translateY(2px);
+  box-shadow: 2px 2px 0 #24211f;
+}
+
+/* Keep buttons easy to tap on smaller screens */
+@media (max-width: 600px) {
+  #addPhotoButton,
+  #paletteButton {
+    width: 100%;
+    min-height: 62px;
+    font-size: 16px;
+  }
+}

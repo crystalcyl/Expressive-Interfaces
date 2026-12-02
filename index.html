@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f0e7">
+  <title>Expressive Interfaces</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#" data-go="0">Identity In Pieces<span>✳</span></a>
+    <div class="topbar-note">AN INTERACTIVE SELF-PORTRAIT</div>
+    <button class="sound-toggle" id="shuffleTop" type="button">
+      ↝ <span>shuffle me</span>
+    </button>
+  </header>
+
+  <main id="experience">
+
+    <!-- SCENE 1: INTRODUCTION -->
+    <section class="scene scene-intro active" data-scene="0">
+      <div class="intro-sticker">NOT A FINAL<br>VERSION ✳</div>
+
+      <p class="eyebrow">A STUDY IN BEING MANY THINGS</p>
+
+      <h1>I am not<br><em>one</em> thing<span class="period">.</span></h1>
+
+      <p class="intro-copy">
+        A little bit of this, a little bit of that.<br>
+        Some things fit. Some things don't. That's the point.
+      </p>
+
+      <button class="start-button" id="startButton" type="button">
+        Pull me apart <span>↗</span>
+      </button>
+
+      <div class="intro-orbit orbit-one">curious</div>
+      <div class="intro-orbit orbit-two">unfinished</div>
+      <div class="intro-orbit orbit-three">ever-changing</div>
+      <div class="intro-doodle">✳</div>
+
+      <div class="intro-bottom">
+        <span>CLICK, DRAG, PLAY</span>
+        <span>01 — 05</span>
+      </div>
+    </section>
+
+    <!-- SCENE 2: IDENTITY FRAGMENTS -->
+    <section class="scene scene-fragments" data-scene="1" hidden>
+
+      <div class="scene-heading">
+        <p class="eyebrow">01 / THE INGREDIENTS</p>
+
+        <h2>A self is a<br><em>collage.</em></h2>
+
+        <p class="scene-instruction">
+          Tap the pieces that feel like you.<br>
+          There are no wrong combinations.
+        </p>
+      </div>
+
+      <div class="fragment-board" id="fragmentBoard">
+
+        <button class="fragment f1" data-fragment="dreamer" type="button">
+          <span class="fragment-symbol">☁</span>
+          <span>THE DREAMER</span>
+        </button>
+
+        <button class="fragment f2" data-fragment="maker" type="button">
+          <span class="fragment-symbol">✂</span>
+          <span>THE MAKER</span>
+        </button>
+
+        <button class="fragment f3" data-fragment="observer" type="button">
+          <span class="fragment-symbol">◎</span>
+          <span>THE OBSERVER</span>
+        </button>
+
+        <button class="fragment f4" data-fragment="dancer" type="button">
+          <span class="fragment-symbol">♫</span>
+          <span>THE DANCER</span>
+        </button>
+
+        <button class="fragment f5" data-fragment="questioner" type="button">
+          <span class="fragment-symbol">?</span>
+          <span>THE QUESTIONER</span>
+        </button>
+
+        <button class="fragment f6" data-fragment="wildcard" type="button">
+          <span class="fragment-symbol">✳</span>
+          <span>THE WILDCARD</span>
+        </button>
+
+      </div>
+
+      <div class="selection-counter">
+        <strong id="selectionCount">0</strong>
+        <span>PIECES PICKED</span>
+        <span class="counter-line"></span>
+        <span id="selectionHint">pick at least one</span>
+      </div>
+
+      <button class="next-button" id="toCanvas" type="button" disabled>
+        Make a mess <span>↗</span>
+      </button>
+
+    </section>
+
+    <!-- SCENE 3: INTERACTIVE COLLAGE -->
+    <section class="scene scene-canvas" data-scene="2">
+
+      <div class="canvas-copy">
+        <p class="eyebrow">02 / THE ARRANGEMENT</p>
+
+        <h2>Put the pieces<br><em>where they belong.</em></h2>
+
+        <p>
+          Or where they don't. Drag your fragments around.
+          Overlap them. Make something that looks like you today.
+        </p>
+
+        <div class="canvas-actions">
+          <button class="text-button" id="scatterButton" type="button">
+            ↝ scatter everything
+          </button>
+
+          <button class="text-button" id="resetCanvas" type="button">
+            ↺ start again
+          </button>
+        </div>
+
+        <!-- API CONTROLS -->
+        <div class="api-tools">
+          <div class="tool-heading">A LITTLE HELP FROM THE INTERNET</div>
+
+          <button class="text-button" id="addPhotoButton" type="button">
+            ＋ add a random photo
+          </button>
+
+          <button class="text-button" id="paletteButton" type="button">
+            ✳ generate a colour palette
+          </button>
+
+          <p class="api-status" id="apiStatus" aria-live="polite">
+            Three tiny windows to the wider web.
+          </p>
+
+          <div class="palette-swatches" id="paletteSwatches"></div>
+        </div>
+
+        <button class="next-button" id="toMirror" type="button">
+          What does it say? <span>↗</span>
+        </button>
+      </div>
+
+      <div class="collage-canvas" id="collageCanvas">
+        <div class="canvas-label">YOUR CUT-OUTS / YOURS TO MOVE</div>
+        <div class="canvas-center-stamp">IN<br>PROGRESS</div>
+      </div>
+
+      <div class="drag-tip">✳ Psst... everything can move</div>
+
+    </section>
+
+    <!-- SCENE 4: REFLECTION -->
+    <section class="scene scene-mirror" data-scene="3">
+
+      <div class="mirror-left">
+        <p class="eyebrow">03 / THE REFLECTION</p>
+
+        <h2>Look what<br>you <em>made.</em></h2>
+
+        <p class="mirror-intro">
+          This isn't a personality test. It's a snapshot —
+          a collection of things you chose to put together,
+          right now.
+        </p>
+
+        <div class="mirror-quote" id="mirrorQuote">
+          “A person can be a whole universe of almosts.”
+        </div>
+
+        <!-- DUMMYJSON QUOTES API -->
+        <div class="api-quote-box">
+          <p class="eyebrow">A LITTLE SOMETHING FROM THE OUTSIDE WORLD</p>
+
+          <p id="apiQuote">
+            A thought you weren't looking for.
+          </p>
+
+          <span id="apiAuthor"></span>
+
+          <button class="text-button" id="getQuoteButton" type="button">
+            ↻ find another thought
+          </button>
+
+          <p class="api-credit">RANDOM QUOTE · DUMMYJSON API</p>
+        </div>
+
+        <button class="next-button" id="toFinal" type="button">
+          Keep the pieces <span>↗</span>
+        </button>
+      </div>
+
+      <div class="mirror-display">
+        <div class="mirror-halo"></div>
+        <div class="mirror-pieces" id="mirrorPieces"></div>
+        <div class="mirror-caption">A TEMPORARY SELF-PORTRAIT ✳</div>
+      </div>
+
+    </section>
+
+    <!-- SCENE 5: ENDING -->
+    <section class="scene scene-ending" data-scene="4">
+
+      <div class="ending-spark spark-a">✳</div>
+      <div class="ending-spark spark-b">✴</div>
+      <div class="ending-spark spark-c">✦</div>
+
+      <p class="eyebrow">04 / TO BE CONTINUED</p>
+
+      <h2>Still becoming<span>.</span></h2>
+
+      <p class="ending-copy">
+        You are allowed to change your mind.<br>
+        You are allowed to contradict yourself.<br>
+        You are allowed to be a work in progress.
+      </p>
+
+      <div class="final-mantra" id="finalMantra">
+        A little bit of everything. Entirely yourself.
+      </div>
+
+      <div class="ending-actions">
+        <button class="start-button" id="againButton" type="button">
+          Make another version <span>↻</span>
+        </button>
+
+        <button class="text-button" id="downloadButton" type="button">
+          ↓ save my collage as text
+        </button>
+      </div>
+
+      <div class="ending-footer">
+        IDENTITY IS NOT A FIXED OBJECT. IT'S A VERB.
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- NAVIGATION -->
+  <nav class="scene-nav" aria-label="Scene navigation">
+    <span class="nav-label">THE LITTLE JOURNEY</span>
+
+    <div class="nav-dots">
+      <button class="nav-dot active" data-go="0" type="button">01</button>
+      <button class="nav-dot" data-go="1" type="button">02</button>
+      <button class="nav-dot" data-go="2" type="button">03</button>
+      <button class="nav-dot" data-go="3" type="button">04</button>
+      <button class="nav-dot" data-go="4" type="button">05</button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
